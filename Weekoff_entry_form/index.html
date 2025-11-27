@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Work Calendar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-6">
+
+  <div class="max-w-7xl mx-auto bg-white p-6 rounded shadow">
+
+    <h2 class="text-xl font-semibold mb-4">Add Work Calendar</h2>
+
+    <!-- Half Day Checkbox -->
+    <div class="mb-4">
+      <label class="flex items-center gap-2">
+        <input id="halfDayToggle" type="checkbox" checked class="h-4 w-4">
+        <span class="text-sm font-medium">Half working day & half weekend</span>
+      </label>
+    </div>
+
+    <!-- MAIN TABLE CARD -->
+    <div class="bg-gray-100 rounded-lg p-4">
+
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="text-gray-600">
+            <th class="p-2 text-left w-32"></th>
+            <th class="text-center p-2">All</th>
+            <th class="text-center p-2">1st</th>
+            <th class="text-center p-2">2nd</th>
+            <th class="text-center p-2">3rd</th>
+            <th class="text-center p-2">4th</th>
+            <th class="text-center p-2">5th</th>
+          </tr>
+        </thead>
+
+        <tbody id="calendarBody"></tbody>
+
+      </table>
+
+    </div>
+
+    <!-- Buttons -->
+    <div class="mt-4 flex gap-3">
+      <button class="bg-blue-600 text-white px-4 py-2 rounded">Save</button>
+      <button class="bg-gray-300 px-4 py-2 rounded">Cancel</button>
+    </div>
+
+  </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const body = document.getElementById("calendarBody");
+
+  days.forEach(day => {
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td class="p-2 font-medium">${day}</td>
+
+      <!-- COLUMN 1 = ONLY CHECKBOX (NO DROPDOWN) -->
+      <td class="p-2 text-center">
+        <input type="checkbox" class="h-4 w-4">
+      </td>
+
+      <!-- COLUMNS 2–6 = CHECKBOX + DROPDOWN -->
+      ${[...Array(5)].map(() => `
+        <td class="p-2">
+          <div class="flex items-center gap-2">
+            <input type="checkbox" class="h-4 w-4">
+            <select class="border rounded px-2 py-1 text-xs dayDropdown">
+              <option>Full Day</option>
+              <option>1st Half</option>
+              <option>2nd Half</option>
+            </select>
+          </div>
+        </td>
+      `).join("")}
+    `;
+
+    body.appendChild(row);
+  });
+
+  /* Toggle dropdowns visibility */
+  const toggle = document.getElementById("halfDayToggle");
+  const updateDropdown = () => {
+    document.querySelectorAll(".dayDropdown").forEach(dd => {
+      dd.style.display = toggle.checked ? "block" : "none";
+    });
+  };
+
+  toggle.addEventListener("change", updateDropdown);
+  updateDropdown();
+
+});
+</script>
+
+</body>
+</html>

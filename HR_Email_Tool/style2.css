@@ -1,0 +1,54 @@
+body {
+    background: #f4f4f4;
+    font-family: Arial;
+}
+
+.container {
+    background: #fff;
+    padding: 20px;
+    max-width: 500px;
+    margin: 40px auto;
+    border-radius: 8px;
+    box-shadow: 0 0 10px #ccc;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+button {
+    background: #007bff;
+    color: white;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    margin-top: 15px;
+    width: 100%;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+.preview {
+    background: #eef;
+    padding: 10px;
+    margin-top: 20px;
+    border-radius: 6px;
+}
+
+.hidden {
+    display: none;
+}
+
+.status-box label {
+    margin-right: 15px;
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HR Email Response Tool</title>
+    <link rel="stylesheet" href="style2.css" />
+</head>
+<body>
+
+<div class="container">
+    <h2>HR Candidate Email Response Tool</h2>
+
+    <form id="emailForm">
+
+        <label>Candidate Name</label>
+        <input type="text" id="name" required>
+
+        <label>Candidate Email</label>
+        <input type="email" id="email" required>
+
+        <label>Position Applied</label>
+        <input type="text" id="position" required>
+
+        <label>Status</label>
+        <div class="status-box">
+            <label><input type="radio" name="status" value="selected" required> Selected</label>
+            <label><input type="radio" name="status" value="rejected"> Rejected</label>
+        </div>
+
+        <button type="button" onclick="previewEmail()">Preview Email</button>
+    </form>
+
+    <div id="previewBox" class="preview hidden">
+        <h3>Email Preview</h3>
+        <pre id="emailPreview"></pre>
+        <button onclick="sendEmail()">Send Email</button>
+    </div>
+
+    <p id="message"></p>
+</div>
+
+<script src="script2.js"></script>
+</body>
+</html>
